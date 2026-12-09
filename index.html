@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Formatter & Validator v3.0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">{ }</span>
+      <div>
+        <h1>JSON Formatter & Validator</h1>
+        <span class="privacy-badge">🔒 100% Lokal — ma'lumotlar serverga ketmaydi</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <select id="templateSelect" title="Tayyor JSON shablonlar">
+        <option value="">📋 Shablon tanlash...</option>
+        <option value="user">👤 Foydalanuvchi profili</option>
+        <option value="api">🌐 REST API javobi</option>
+        <option value="telegram">🤖 Telegram Bot Update</option>
+        <option value="shop">🛒 Do'kon mahsuloti</option>
+        <option value="broken">🐞 Xatoli JSON (Test uchun)</option>
+      </select>
+
+      <select id="themeSelect" title="Dizayn mavzusini tanlash" aria-label="🎨 Mavzu (Theme)">
+        <option value="dark">🎨 Mavzu: Midnight Slate</option>
+        <option value="light">☀️ Mavzu: Clean Daylight</option>
+        <option value="dracula">🧛 Mavzu: Dracula Pro</option>
+        <option value="monokai">🍃 Mavzu: Monokai Classic</option>
+        <option value="cyberpunk">💚 Mavzu: Matrix / Hacker</option>
+      </select>
+
+      <select id="indentSelect" title="Bo'sh joy o'lchami">
+        <option value="2" selected>2 bo'sh joy</option>
+        <option value="4">4 bo'sh joy</option>
+      </select>
+
+      <button id="formatBtn" class="btn primary">Formatlash</button>
+      <button id="minifyBtn" class="btn">Siqish</button>
+      <button id="fixBtn" class="btn warning">Auto-Fix</button>
+      
+      <label for="fileInput" class="btn ghost" title="JSON fayl yuklash">📂 Fayl</label>
+      <input type="file" id="fileInput" accept=".json,application/json,text/plain" hidden>
+      
+      <button id="clearBtn" class="btn ghost">Tozalash</button>
+    </div>
+  </header>
+
+  <!-- Aqlli Status va Yechim Paneli -->
+  <div id="statusBar" class="status-bar neutral">
+    <div class="status-main">
+      <span id="statusText">JSON kodni kiriting, shablon tanlang yoki .json faylni oynaga tashlang...</span>
+      <div id="errorActions" class="error-actions hidden">
+        <button id="jumpErrorBtn" class="mini-btn">📍 Xatoga o'tish</button>
+        <button id="quickFixBtn" class="mini-btn fix">🔧 Yechimni qo'llash</button>
+      </div>
+    </div>
+    <div id="errorHintBox" class="error-hint-box hidden"></div>
+  </div>
+
+  <main class="workspace" id="dropZone">
+    <!-- CHAP OYNA: KIRITISH -->
+    <section class="pane">
+      <div class="pane-header">
+        <span>KIRITISH (INPUT)</span>
+        <span id="inputMeta" class="meta">0 belgi | 1 qator</span>
+      </div>
+      <div class="editor-wrapper">
+        <div id="inputGutter" class="gutter">1</div>
+        <div class="code-container">
+          <div id="errorBackdrop" class="backdrop"></div>
+          <textarea id="inputArea" spellcheck="false" wrap="off" placeholder='JSON kodni shu yerga yozing yoki yuqoridan shablon tanlang...'></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- O'NG OYNA: NATIJA -->
+    <section class="pane">
+      <div class="pane-header">
+        <div class="view-tabs">
+          <button id="codeViewBtn" class="tab-btn active">Kod (Rangli)</button>
+          <button id="treeViewBtn" class="tab-btn">Daraxt (Tree)</button>
+        </div>
+        <div class="output-actions">
+          <button id="maskBtn" class="action-btn" title="Token va parollarni yashirish">🛡️ Yashirish</button>
+          <button id="downloadBtn" class="action-btn" title=".json fayl sifatida saqlash">⬇ Yuklab olish</button>
+          <button id="copyBtn" class="action-btn primary">Nusxa olish</button>
+        </div>
+      </div>
+
+      <div id="codeViewWrapper" class="editor-wrapper">
+        <div id="outputGutter" class="gutter">1</div>
+        <div class="code-container">
+          <pre id="highlightedOutput" class="code-output"></pre>
+        </div>
+      </div>
+
+      <div id="treeViewWrapper" class="tree-wrapper hidden">
+        <div class="tree-hint">💡 Kalit so'z ustiga bossangiz, uning <b>JSONPath</b> manzili nusxalanadi.</div>
+        <div id="treeContainer" class="tree-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Nusxalandi!</div>
+  <script src="app.js"></script>
+</body>
+</html>
